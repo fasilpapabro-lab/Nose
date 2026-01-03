@@ -1,0 +1,72 @@
+
+local player = game.Players.LocalPlayer
+local mouse = player:GetMouse()
+
+-- Variable para guardar la posición
+local savedCFrame = nil
+
+-- GUI
+local gui = Instance.new("ScreenGui")
+gui.Name = "TPHud"
+gui.ResetOnSpawn = false
+gui.Parent = player:WaitForChild("PlayerGui")
+
+-- Frame principal
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0, 200, 0, 100)
+frame.Position = UDim2.new(0.5, -100, 0.5, -50)
+frame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+frame.BorderSizePixel = 0
+frame.Active = true
+frame.Draggable = true
+frame.Parent = gui
+
+-- Esquinas redondeadas
+local corner = Instance.new("UICorner")
+corner.CornerRadius = UDim.new(0, 12)
+corner.Parent = frame
+
+-- Botón Guardar
+local saveBtn = Instance.new("TextButton")
+saveBtn.Size = UDim2.new(1, -20, 0, 35)
+saveBtn.Position = UDim2.new(0, 10, 0, 10)
+saveBtn.Text = "Guardar TP"
+saveBtn.BackgroundColor3 = Color3.fromRGB(70, 170, 255)
+saveBtn.TextColor3 = Color3.new(1,1,1)
+saveBtn.Parent = frame
+
+local saveCorner = Instance.new("UICorner")
+saveCorner.CornerRadius = UDim.new(0, 8)
+saveCorner.Parent = saveBtn
+
+-- Botón Teleport
+local tpBtn = Instance.new("TextButton")
+tpBtn.Size = UDim2.new(1, -20, 0, 35)
+tpBtn.Position = UDim2.new(0, 10, 0, 55)
+tpBtn.Text = "Ir al TP"
+tpBtn.BackgroundColor3 = Color3.fromRGB(80, 220, 120)
+tpBtn.TextColor3 = Color3.new(1,1,1)
+tpBtn.Parent = frame
+
+local tpCorner = Instance.new("UICorner")
+tpCorner.CornerRadius = UDim.new(0, 8)
+tpCorner.Parent = tpBtn
+
+-- Función Guardar TP
+saveBtn.MouseButton1Click:Connect(function()
+	local character = player.Character
+	if character and character:FindFirstChild("HumanoidRootPart") then
+		savedCFrame = character.HumanoidRootPart.CFrame
+		saveBtn.Text = "TP Guardado ✔"
+		wait(1)
+		saveBtn.Text = "Guardar TP"
+	end
+end)
+
+-- Función Teleport
+tpBtn.MouseButton1Click:Connect(function()
+	local character = player.Character
+	if savedCFrame and character and character:FindFirstChild("HumanoidRootPart") then
+		character.HumanoidRootPart.CFrame = savedCFrame
+	end
+end)
